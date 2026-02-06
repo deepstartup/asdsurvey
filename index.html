@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Early Screening for 3-Year-Olds | Developmental Check</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8f6f3;
+      --card: #ffffff;
+      --ink: #1a1a1a;
+      --ink-muted: #5c5c5c;
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
+      --border: #e5e2dd;
+      --caution: #b45309;
+      --caution-soft: #fef3c7;
+      --success: #047857;
+      --success-soft: #d1fae5;
+      --radius: 12px;
+      --shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .container { max-width: 560px; margin: 0 auto; padding: 24px 20px 48px; }
+
+    header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    header h1 {
+      font-family: 'Source Serif 4', serif;
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    header p {
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+    }
+
+    .intro {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      color: var(--ink);
+      padding: 16px 20px;
+      border-radius: var(--radius);
+      margin-bottom: 28px;
+      font-size: 0.9rem;
+    }
+    .intro strong { color: var(--accent); }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .progress {
+      height: 6px;
+      background: var(--border);
+      border-radius: 3px;
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 3px;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .question-number {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+    .question-text {
+      font-size: 1.05rem;
+      font-weight: 500;
+      margin-bottom: 16px;
+      color: var(--ink);
+    }
+    .question-area {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .option {
+      display: flex;
+      align-items: center;
+      padding: 12px 14px;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      font-size: 0.95rem;
+    }
+    .option:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .option.selected { border-color: var(--accent); background: var(--accent-soft); }
+    .option input { margin-right: 12px; accent-color: var(--accent); }
+
+    .nav-buttons {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .btn {
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.05s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-secondary {
+      background: var(--border);
+      color: var(--ink);
+    }
+    .btn-secondary:hover:not(:disabled) { background: #d4d0c9; }
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+    }
+    .btn-primary:hover:not(:disabled) { opacity: 0.9; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .result-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px;
+      margin-bottom: 20px;
+    }
+    .result-card h2 {
+      font-family: 'Source Serif 4', serif;
+      font-size: 1.35rem;
+      margin-bottom: 12px;
+      color: var(--ink);
+    }
+    .result-card p { margin-bottom: 12px; font-size: 0.95rem; color: var(--ink-muted); }
+    .result-card.within-limits { border-left: 4px solid var(--success); }
+    .result-card.mild { border-left: 4px solid #f59e0b; }
+    .result-card.moderate { border-left: 4px solid var(--caution); }
+    .result-card.significant { border-left: 4px solid #dc2626; }
+
+    .result-actions {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .result-actions p { font-size: 0.9rem; margin-bottom: 8px; }
+    .result-actions a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .result-actions a:hover { text-decoration: underline; }
+
+    .hidden { display: none !important; }
+
+    footer {
+      text-align: center;
+      margin-top: 32px;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Early developmental check</h1>
+      <p>For parents of 3-year-old children</p>
+    </header>
+
+    <div id="start-screen">
+      <div class="intro">
+        <strong>About this checklist</strong><br />
+        This is not a diagnosis. It’s a short checklist based on areas like <strong>communication</strong> (understanding and using language), <strong>social and emotional skills</strong> (interacting with others and play), <strong>cognitive and play skills</strong>, and <strong>daily living</strong>. It can help you see whether it may be useful to talk to a professional (e.g. paediatrician or early intervention team) for a fuller assessment. Standard scores of 85–115 are often considered within typical range; lower scores may suggest delays that warrant further evaluation.
+      </div>
+      <div class="card">
+        <p style="margin-bottom: 16px;">There are <strong>20 questions</strong>. Answer based on what you usually see with your child.</p>
+        <button type="button" class="btn btn-primary" id="start-btn">Start checklist</button>
+      </div>
+    </div>
+
+    <div id="survey-screen" class="hidden">
+      <div class="progress"><div class="progress-bar" id="progress-bar"></div></div>
+      <div class="card">
+        <div class="question-number" id="question-label">Question 1 of 20</div>
+        <div class="question-text" id="question-text"></div>
+        <div class="question-area" id="question-area"></div>
+        <div class="options" id="options"></div>
+        <div class="nav-buttons">
+          <button type="button" class="btn btn-secondary" id="prev-btn" disabled>Previous</button>
+          <button type="button" class="btn btn-primary" id="next-btn">Next</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="result-screen" class="hidden">
+      <div class="result-card" id="result-card">
+        <h2 id="result-title"></h2>
+        <p id="result-message"></p>
+        <div class="result-actions" id="result-actions"></div>
+      </div>
+      <button type="button" class="btn btn-secondary" id="restart-btn">Start over</button>
+    </div>
+
+    <footer>
+      This tool is for informational use only. It does not replace a professional evaluation. If you have concerns, please consult your child’s doctor or an early intervention provider.
+    </footer>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+      { id: 1, area: 'Communication (receptive)', text: 'Does your child follow simple directions (e.g. "Get the ball", "Come here") without gestures?', concern: 0 },
+      { id: 2, area: 'Communication (expressive)', text: 'Does your child use words or short phrases to ask for what they want (e.g. "more juice", "help")?', concern: 0 },
+      { id: 3, area: 'Social-Emotional', text: 'Does your child look at you when you call their name or talk to them?', concern: 0 },
+      { id: 4, area: 'Social-Emotional', text: 'Does your child show interest in playing with other children (e.g. approach, copy, or share)?', concern: 0 },
+      { id: 5, area: 'Communication (receptive)', text: 'Does your child understand simple questions like "Where is the dog?" or "What is this?"?', concern: 0 },
+      { id: 6, area: 'Social-Emotional', text: 'Does your child use eye contact during everyday interactions (e.g. when greeting or asking for something)?', concern: 0 },
+      { id: 7, area: 'Cognitive / Play', text: 'Does your child use toys in a pretend or functional way (e.g. feed a doll, drive a car)?', concern: 0 },
+      { id: 8, area: 'Communication (expressive)', text: 'Does your child point to show you things they want or find interesting?', concern: 0 },
+      { id: 9, area: 'Social-Emotional', text: 'Does your child bring you things, show you objects, or share excitement with you?', concern: 0 },
+      { id: 10, area: 'Cognitive / Play', text: 'Does your child play in varied ways, or mostly repeat the same actions (e.g. lining up, spinning) over and over?', concern: 1 },
+      { id: 11, area: 'Communication (expressive)', text: 'Does your child use at least a few words consistently to communicate?', concern: 0 },
+      { id: 12, area: 'Social-Emotional', text: 'Does your child respond to others’ emotions (e.g. comfort when someone is sad, smile when others smile)?', concern: 0 },
+      { id: 13, area: 'Communication (receptive)', text: 'Does your child understand simple stories or songs (e.g. point to pictures, do actions)?', concern: 0 },
+      { id: 14, area: 'Cognitive / Play', text: 'Does your child imitate everyday actions (e.g. brushing hair, talking on phone)?', concern: 0 },
+      { id: 15, area: 'Social-Emotional', text: 'Does your child seem interested in what you are doing and try to join or watch?', concern: 0 },
+      { id: 16, area: 'Adaptive', text: 'Does your child tolerate changes in routine (e.g. different route, new food) without extreme upset?', concern: 1 },
+      { id: 17, area: 'Communication (expressive)', text: 'Does your child use gestures (wave, nod, shake head) along with or instead of words?', concern: 0 },
+      { id: 18, area: 'Social-Emotional', text: 'Does your child engage in back-and-forth play or conversation (e.g. turn-taking, back-and-forth sounds)?', concern: 0 },
+      { id: 19, area: 'Cognitive / Play', text: 'Does your child try simple problem-solving (e.g. get a toy that’s out of reach, open a container)?', concern: 0 },
+      { id: 20, area: 'Social-Emotional', text: 'Does your child show a range of facial expressions that match the situation (happy, sad, surprised)?', concern: 0 },
+    ];
+
+    const OPTIONS = [
+      { value: 0, label: 'Almost always / Yes' },
+      { value: 1, label: 'Often' },
+      { value: 2, label: 'Sometimes' },
+      { value: 3, label: 'Rarely' },
+      { value: 4, label: 'Almost never / No' },
+    ];
+
+    const RESULTS = {
+      within: {
+        title: 'Responses suggest typical development',
+        message: 'Based on your answers, your child’s development in the areas we asked about appears to be within the typical range for their age. This checklist is only a rough guide. Keep supporting your child’s communication and social skills, and see a professional if you have new concerns.',
+        className: 'within-limits',
+        actions: 'If you still have concerns, talk to your paediatrician or an early intervention provider.',
+      },
+      mild: {
+        title: 'Some areas to watch',
+        message: 'A few answers suggest it may be helpful to monitor your child’s development and share your observations with a professional. Areas such as communication (understanding and using language) and social-emotional skills can be checked in a full assessment.',
+        className: 'mild',
+        actions: 'Consider discussing this with your child’s doctor or an early intervention team. They can advise on next steps.',
+      },
+      moderate: {
+        title: 'Consider a professional evaluation',
+        message: 'Your responses point to possible delays or differences in communication, social, or play skills. A professional evaluation (e.g. by a paediatrician or early intervention team) can clarify your child’s strengths and needs and suggest supports if needed.',
+        className: 'moderate',
+        actions: 'We recommend scheduling a visit with your paediatrician or contacting your local early intervention program (e.g. AzEIP if you are in Arizona) for an evaluation.',
+      },
+      significant: {
+        title: 'We recommend an early evaluation',
+        message: 'Several answers suggest significant delays or differences in key areas (e.g. communication, social-emotional, or play). Early evaluation can help identify your child’s needs and connect you with helpful services. Many programs (including those with eligibility criteria such as 50% delay in one area or a standard score of 70 or below) can provide support.',
+        className: 'significant',
+        actions: 'Please contact your paediatrician or local early intervention program (e.g. AzEIP) to request a developmental evaluation as soon as you can.',
+      },
+    };
+
+    let currentIndex = 0;
+    let answers = Array(QUESTIONS.length).fill(null);
+
+    const startScreen = document.getElementById('start-screen');
+    const surveyScreen = document.getElementById('survey-screen');
+    const resultScreen = document.getElementById('result-screen');
+    const progressBar = document.getElementById('progress-bar');
+    const questionLabel = document.getElementById('question-label');
+    const questionText = document.getElementById('question-text');
+    const questionArea = document.getElementById('question-area');
+    const optionsEl = document.getElementById('options');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const resultCard = document.getElementById('result-card');
+    const resultTitle = document.getElementById('result-title');
+    const resultMessage = document.getElementById('result-message');
+    const resultActions = document.getElementById('result-actions');
+
+    document.getElementById('start-btn').addEventListener('click', () => {
+      startScreen.classList.add('hidden');
+      surveyScreen.classList.remove('hidden');
+      currentIndex = 0;
+      answers = Array(QUESTIONS.length).fill(null);
+      renderQuestion();
+    });
+
+    document.getElementById('prev-btn').addEventListener('click', () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    });
+
+    document.getElementById('next-btn').addEventListener('click', () => {
+      if (currentIndex < QUESTIONS.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    });
+
+    document.getElementById('restart-btn').addEventListener('click', () => {
+      resultScreen.classList.add('hidden');
+      startScreen.classList.remove('hidden');
+    });
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentIndex];
+      questionLabel.textContent = `Question ${currentIndex + 1} of ${QUESTIONS.length}`;
+      questionText.textContent = q.text;
+      questionArea.textContent = q.area;
+      progressBar.style.width = `${((currentIndex + 1) / QUESTIONS.length) * 100}%`;
+
+      optionsEl.innerHTML = OPTIONS.map((opt, i) => `
+        <label class="option ${answers[currentIndex] === opt.value ? 'selected' : ''}">
+          <input type="radio" name="q" value="${opt.value}" ${answers[currentIndex] === opt.value ? 'checked' : ''} />
+          ${opt.label}
+        </label>
+      `).join('');
+
+      optionsEl.querySelectorAll('.option').forEach((label, i) => {
+        label.addEventListener('click', () => {
+          answers[currentIndex] = OPTIONS[i].value;
+          optionsEl.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+          label.classList.add('selected');
+          label.querySelector('input').checked = true;
+        });
+      });
+
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.textContent = currentIndex === QUESTIONS.length - 1 ? 'See results' : 'Next';
+    }
+
+    function showResult() {
+      const total = answers.reduce((sum, a) => sum + (a !== null ? a : 0), 0);
+      const maxScore = QUESTIONS.length * 4;
+      const percent = maxScore > 0 ? (total / maxScore) * 100 : 0;
+
+      let key;
+      if (percent <= 25) key = 'significant';
+      else if (percent <= 45) key = 'moderate';
+      else if (percent <= 60) key = 'mild';
+      else key = 'within';
+
+      const r = RESULTS[key];
+      resultCard.className = 'result-card ' + r.className;
+      resultTitle.textContent = r.title;
+      resultMessage.textContent = r.message;
+      resultActions.innerHTML = `<p>${r.actions}</p>`;
+
+      surveyScreen.classList.add('hidden');
+      resultScreen.classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
